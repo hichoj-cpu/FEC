@@ -1,0 +1,5 @@
+{
+  "name": "Zenith Leave Management",
+  "description": "An intuitive leave management system for employees and administrators, featuring a dynamic Gantt chart for visualizing team availability and planning workforce distribution.",
+  "requestFramePermissions": []
+}

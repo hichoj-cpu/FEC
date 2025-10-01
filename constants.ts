@@ -1,0 +1,73 @@
+import { User, LeaveRequest, Role, LeaveStatus, LeaveType } from './types';
+
+export const USERS: User[] = [
+    { id: 1, name: 'Alice Johnson', role: Role.Admin, password: 'adminpassword', joinDate: '2020-01-15' },
+    { id: 2, name: 'Bob Williams', role: Role.Employee, password: 'password123', joinDate: '2021-03-10', lastLeaveDate: '2024-08-09', nextLeaveDate: '2025-08-09' },
+    { id: 3, name: 'Charlie Brown', role: Role.Employee, password: 'password123', joinDate: '2022-06-01', lastLeaveDate: '2024-08-12', nextLeaveDate: '2025-08-12' },
+    { id: 4, name: 'Diana Miller', role: Role.Employee, password: 'password123', joinDate: '2022-11-20' },
+    { id: 5, name: 'Ethan Davis', role: Role.Employee, password: 'password123', joinDate: '2023-02-18', lastLeaveDate: '2024-08-19', nextLeaveDate: '2025-08-19' },
+    { id: 6, name: 'Fiona Garcia', role: Role.Employee, password: 'password123', joinDate: '2023-07-30' },
+];
+
+export const INITIAL_LEAVE_REQUESTS: LeaveRequest[] = [
+    {
+        id: 1,
+        userId: 2,
+        userName: 'Bob Williams',
+        startDate: '2024-08-05',
+        endDate: '2024-08-09',
+        type: LeaveType.Vacation,
+        reason: 'Family trip to the mountains.',
+        status: LeaveStatus.Approved,
+    },
+    {
+        id: 2,
+        userId: 3,
+        userName: 'Charlie Brown',
+        startDate: '2024-08-12',
+        endDate: '2024-08-12',
+        type: LeaveType.Sick,
+        reason: 'Doctor\'s appointment.',
+        status: LeaveStatus.Approved,
+    },
+    {
+        id: 3,
+        userId: 4,
+        userName: 'Diana Miller',
+        startDate: '2024-08-20',
+        endDate: '2024-08-23',
+        type: LeaveType.Vacation,
+        reason: 'Annual vacation.',
+        status: LeaveStatus.Pending,
+    },
+    {
+        id: 4,
+        userId: 2,
+        userName: 'Bob Williams',
+        startDate: '2024-09-02',
+        endDate: '2024-09-02',
+        type: LeaveType.Unpaid,
+        reason: 'Personal matters.',
+        status: LeaveStatus.Rejected,
+    },
+     {
+        id: 5,
+        userId: 5,
+        userName: 'Ethan Davis',
+        startDate: '2024-08-15',
+        endDate: '2024-08-19',
+        type: LeaveType.Vacation,
+        reason: 'Exploring the coast.',
+        status: LeaveStatus.Approved,
+    },
+     {
+        id: 6,
+        userId: 6,
+        userName: 'Fiona Garcia',
+        startDate: '2024-08-26',
+        endDate: '2024-08-30',
+        type: LeaveType.Vacation,
+        reason: 'Visiting family abroad.',
+        status: LeaveStatus.Pending,
+    },
+];
