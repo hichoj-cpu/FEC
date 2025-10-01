@@ -8,7 +8,18 @@ import Header from './components/Header';
 import { Role } from './types';
 
 const AppContent: React.FC = () => {
-    const { user } = useApp();
+    const { user, isLoading } = useApp();
+
+    if (isLoading) {
+        return (
+            <div className="flex items-center justify-center min-h-screen bg-gray-100">
+                <div className="text-center">
+                    <h1 className="text-2xl font-semibold text-gray-700">Loading Database...</h1>
+                    <p className="text-gray-500">Please wait a moment.</p>
+                </div>
+            </div>
+        );
+    }
 
     if (!user) {
         return <LoginScreen />;
